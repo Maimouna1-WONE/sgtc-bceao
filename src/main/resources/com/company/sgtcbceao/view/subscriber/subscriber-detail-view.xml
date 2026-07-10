@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://subscriberDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="subscriberDc"
+                  class="com.company.sgtcbceao.entity.Subscriber">
+            <fetchPlan extends="_instance_name">
+                <property name="applicationName"/>
+                <property name="applicationUrl"/>
+                <property name="lastModifiedBy"/>
+                <property name="lastModifiedDate"/>
+                <property name="state"/>
+                <property name="inscriptionDate"/>
+                <property name="createdBy"/>
+                <property name="createdDate"/>
+            </fetchPlan>
+            <loader id="subscriberDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="subscriberDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1" labelsPosition="ASIDE"/>
+                <responsiveStep minWidth="40em" columns="2" labelsPosition="ASIDE"/>
+            </responsiveSteps>
+            <formItem>
+                <textField id="applicationNameField" property="applicationName"/>
+            </formItem>
+            <formItem>
+                <textField id="applicationUrlField" property="applicationUrl"/>
+            </formItem>
+            <formItem>
+                <dateTimePicker id="inscriptionDateField" property="inscriptionDate"/>
+            </formItem>
+            <formItem>
+                <textField id="etatField" property="state"/>
+            </formItem>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

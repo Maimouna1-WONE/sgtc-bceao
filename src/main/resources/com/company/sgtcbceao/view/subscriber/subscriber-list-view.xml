@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://subscriberListView.title"
+      focusComponent="subscribersDataGrid">
+    <data>
+        <collection id="subscribersDc"
+                    class="com.company.sgtcbceao.entity.Subscriber">
+            <fetchPlan extends="_instance_name">
+                <property name="applicationName"/>
+                <property name="applicationUrl"/>
+                <property name="lastModifiedBy"/>
+                <property name="lastModifiedDate"/>
+                <property name="subscriberStatus"/>
+                <property name="inscriptionDate"/>
+                <property name="createdBy"/>
+                <property name="createdDate"/>
+            </fetchPlan>
+            <loader id="subscribersDl"/>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="subscribersDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" wrap="true" width="100%">
+            <startSlot>
+                <button id="createButton" action="subscribersDataGrid.createAction"/>
+                <button id="editButton" action="subscribersDataGrid.editAction"/>
+                <button id="removeButton" action="subscribersDataGrid.removeAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="subscribersDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="subscribersDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="subscribersDc"
+                  columnReorderingAllowed="true"
+                  editorBuffered="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="applicationName" editable="true"/>
+                <column property="applicationUrl" editable="true"/>
+                <column property="inscriptionDate" editable="true"/>
+                <column property="subscriberStatus" editable="true"/>
+                <editorActionsColumn width="8em" flexGrow="0">
+                    <editButton text="Modifier" icon="PENCIL"/>
+                    <saveButton icon="CHECK" themeNames="success"/>
+                    <cancelButton icon="CLOSE" themeNames="error"/>
+                </editorActionsColumn>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

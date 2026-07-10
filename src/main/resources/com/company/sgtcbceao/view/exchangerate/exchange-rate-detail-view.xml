@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://exchangeRateDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="exchangeRateDc"
+                  class="com.company.sgtcbceao.entity.ExchangeRate">
+            <fetchPlan extends="_base">
+                <property name="state" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="exchangeRateDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="exchangeRateDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1" labelsPosition="ASIDE"/>
+                <responsiveStep minWidth="40em" columns="2" labelsPosition="ASIDE"/>
+            </responsiveSteps>
+            <formItem>
+                <textField id="currencyField" property="currency"/>
+            </formItem>
+            <formItem>
+                <textField id="referenceCurrencyField" property="referenceCurrency"/>
+            </formItem>
+            <formItem>
+                <textField id="descriptionField" property="description"/>
+            </formItem>
+            <formItem>
+                <dateTimePicker id="valueDateField" property="valueDate"/>
+            </formItem>
+            <formItem id="rateTypeFormItem">
+                <select id="rateTypeField" property="rateType"/>
+            </formItem>
+            <formItem id="buyRateFormItem" label="Taux d'achat">
+                <textField id="buyRateField" property="buyRate"/>
+            </formItem>
+            <formItem id="sellRateFormItem" label="Taux de vente">
+                <textField id="sellRateField" property="sellRate"/>
+            </formItem>
+            <formItem id="transferBuyRateFormItem" label="Taux d'achat de transfert">
+                <textField id="transferBuyRateField" property="transferBuyRate"/>
+            </formItem>
+            <formItem id="transferSellRateFormItem" label="Taux de vente de transfert">
+                <textField id="transferSellRateField" property="transferSellRate"/>
+            </formItem>
+            <formItem id="fixingRateFormItem" label="Taux de fixing">
+                <textField id="fixingRateField" property="fixingRate"/>
+            </formItem>
+            <formItem id="inverseRateFormItem" label="Taux inverse">
+                <textField id="inverseRateField" property="inverseRate"/>
+            </formItem>
+            <formItem>
+                <textField id="referenceField" property="reference"/>
+            </formItem>
+            <formItem>
+                <dateTimePicker id="availableDateField" property="availableDate"/>
+            </formItem>
+            <formItem>
+                <textField id="validatedByField" property="validatedBy"/>
+            </formItem>
+            <formItem>
+                <textField id="etatField" property="state"/>
+            </formItem>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

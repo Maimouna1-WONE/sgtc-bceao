@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://subscriberJournalListView.title"
+      focusComponent="subscriberJournalsDataGrid">
+    <data>
+        <collection id="subscriberJournalsDc"
+                    class="com.company.sgtcbceao.entity.SubscriberJournal">
+            <fetchPlan extends="_base">
+                <property name="exchangeRate"/>
+                <property name="subscriber"/>
+            </fetchPlan>
+            <loader id="subscriberJournalsDl" readOnly="true"/>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="subscriberJournalsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" wrap="true" width="100%">
+<!--            <startSlot>-->
+<!--                <button id="createButton" action="subscriberJournalsDataGrid.createAction"/>-->
+<!--                <button id="editButton" action="subscriberJournalsDataGrid.editAction"/>-->
+<!--                <button id="removeButton" action="subscriberJournalsDataGrid.removeAction"/>-->
+<!--            </startSlot>-->
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="subscriberJournalsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="subscriberJournalsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="subscriberJournalsDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="exchangeRate"/>
+                <column property="subscriber"/>
+                <column property="timeSent"/>
+                <column property="webhookStatus"/>
+                <column property="attempts"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>
