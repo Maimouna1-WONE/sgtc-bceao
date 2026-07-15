@@ -10,7 +10,7 @@
                 <property name="applicationUrl"/>
                 <property name="lastModifiedBy"/>
                 <property name="lastModifiedDate"/>
-                <property name="state"/>
+                <property name="subscriberStatus"/>
                 <property name="inscriptionDate"/>
                 <property name="createdBy"/>
                 <property name="createdDate"/>

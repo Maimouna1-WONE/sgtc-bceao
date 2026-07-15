@@ -1,0 +1,45 @@
+
+vaadin-grid {
+    background-color: var(--menu-text-color);
+    color: #4c2a11;
+}
+
+/* Style pour les en-têtes */
+vaadin-grid::part(header-cell) {
+    background-color: rgba(251, 239, 207, 0.88);
+    color: black;
+}
+
+/* Style pour les cellules */
+vaadin-grid::part(cell) {
+    border-bottom: 1px solid var(--lumo-contrast-10pct);
+}
+vaadin-menu-bar-button{
+    background-color: #4c2a11 !important;
+
+}
+
+/*vaadin-grid-sorter vaadin-button vaadin-icon{*/
+/*    color: white;*/
+/*}*/
+
+/*vaadin-grid-sorter::part(indicators){*/
+/*    color: white;*/
+/*}*/
+/*vaadin-horizontal-layout[id='detailActions'] {*/
+/*    align-items: end;*/
+/*    align-content: end;*/
+/*    justify-content: flex-end !important;*/
+/*    width: 100% !important;*/
+/*    margin-left: auto !important;*/
+/*    padding-right: 16px !important;*/
+/*}*/
+
+/*vaadin-button[id='saveAndCloseButton'] {*/
+/*    align-items: end;*/
+/*}*/
+
+
+
+
+

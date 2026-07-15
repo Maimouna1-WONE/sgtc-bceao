@@ -1,205 +1,130 @@
 package com.company.sgtcbceao.payload;
 
-import io.jmix.core.entity.annotation.JmixGeneratedValue;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import io.jmix.core.metamodel.annotation.Store;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedBy;
-import org.springframework.data.annotation.LastModifiedDate;
+import io.jmix.data.DdlGeneration;
+import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
-import java.time.OffsetDateTime;
-import java.util.UUID;
+import java.math.BigDecimal;
+import java.util.Date;
 
+@DdlGeneration(value = DdlGeneration.DbScriptGenerationMode.DISABLED)
 @JmixEntity
 @Store(name = "baobab")
-@Table(name = "TBA_DOCUMENT")
+@Table(name = "tba_document")
 @Entity
 public class PayloadBaobab {
-    @JmixGeneratedValue
+    @Column(name = "CH_DESCRIPTION")
+    private String chDescription;
+
+    @Column(name = "CH_LIB_INTERNE", nullable = false, length = 100)
+    private String chLibInterne;
+
+    @Column(name = "CH_REFERENCE", nullable = false, length = 50)
+    private String chReference;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "DA_DATE_OPERATION", nullable = false)
+    private Date daDateOperation;
+
+    @Column(name = "NU_ID_DEVISE", nullable = false, length = 10)
+    private String nuIdDevise;
+
     @Column(name = "ID", nullable = false)
     @Id
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long nuIdMouvement;
 
-    @Column(name = "DEVISE", length = 3)
-    private String currency;
+    @Column(name = "NU_TAUX_ACHAT", precision = 15, scale = 3)
+    private BigDecimal nuTauxAchat;
 
-    @Column(name = "DEVISE_REFERENCE", length = 3)
-    private String referenceCurrency;
+    @Column(name = "NU_TAUX_CHANGE", precision = 15, scale = 3)
+    private BigDecimal nuTauxChange;
 
-    @Column(name = "DESCRIPTION")
-    private String description;
+    @Column(name = "NU_TAUX_TRF", precision = 15, scale = 3)
+    private BigDecimal nuTauxTrf;
 
-    @Column(name = "DATE_VALEUR")
-    private LocalDateTime valueDate;
+    @Column(name = "NU_TAUX_VENTE", precision = 15, scale = 3)
+    private BigDecimal nuTauxVente;
 
-    @Column(name = "TAUX_ACHAT")
-    private Double buyRate;
-
-    @Column(name = "TAUX_VENTE")
-    private Double sellRate;
-
-    @Column(name = "TAUX_TRANSFERTS_ACHAT")
-    private Double transferBuyRate;
-
-    @Column(name = "TAUX_TRANSFERTS_VENTE")
-    private Double transferSellRate;
-
-    @Column(name = "TAUX_FIXING")
-    private Double fixingRate;
-
-    @Column(name = "TAUX_INVERSE")
-    private Double inverseRate;
-
-    @Column(name = "REFERENCE")
-    private String reference;
-
-    @CreatedBy
-    @Column(name = "CREATED_BY")
-    private String createdBy;
-
-    @CreatedDate
-    @Column(name = "CREATED_DATE")
-    private OffsetDateTime createdDate;
-
-    @LastModifiedBy
-    @Column(name = "LAST_MODIFIED_BY")
-    private String lastModifiedBy;
-
-    @LastModifiedDate
-    @Column(name = "LAST_MODIFIED_DATE")
-    private OffsetDateTime lastModifiedDate;
-
-    public String getReference() {
-        return reference;
+    public BigDecimal getNuTauxVente() {
+        return nuTauxVente;
     }
 
-    public void setReference(String reference) {
-        this.reference = reference;
+    public void setNuTauxVente(BigDecimal nuTauxVente) {
+        this.nuTauxVente = nuTauxVente;
     }
 
-    public Double getInverseRate() {
-        return inverseRate;
+    public BigDecimal getNuTauxTrf() {
+        return nuTauxTrf;
     }
 
-    public void setInverseRate(Double inverseRate) {
-        this.inverseRate = inverseRate;
+    public void setNuTauxTrf(BigDecimal nuTauxTrf) {
+        this.nuTauxTrf = nuTauxTrf;
     }
 
-    public Double getFixingRate() {
-        return fixingRate;
+    public BigDecimal getNuTauxChange() {
+        return nuTauxChange;
     }
 
-    public void setFixingRate(Double fixingRate) {
-        this.fixingRate = fixingRate;
+    public void setNuTauxChange(BigDecimal nuTauxChange) {
+        this.nuTauxChange = nuTauxChange;
     }
 
-    public Double getTransferSellRate() {
-        return transferSellRate;
+    public BigDecimal getNuTauxAchat() {
+        return nuTauxAchat;
     }
 
-    public void setTransferSellRate(Double transferSellRate) {
-        this.transferSellRate = transferSellRate;
+    public void setNuTauxAchat(BigDecimal nuTauxAchat) {
+        this.nuTauxAchat = nuTauxAchat;
     }
 
-    public Double getTransferBuyRate() {
-        return transferBuyRate;
+    public Long getNuIdMouvement() {
+        return nuIdMouvement;
     }
 
-    public void setTransferBuyRate(Double transferBuyRate) {
-        this.transferBuyRate = transferBuyRate;
+    public void setNuIdMouvement(Long nuIdMouvement) {
+        this.nuIdMouvement = nuIdMouvement;
     }
 
-    public Double getSellRate() {
-        return sellRate;
+    public String getNuIdDevise() {
+        return nuIdDevise;
     }
 
-    public void setSellRate(Double sellRate) {
-        this.sellRate = sellRate;
+    public void setNuIdDevise(String nuIdDevise) {
+        this.nuIdDevise = nuIdDevise;
     }
 
-    public Double getBuyRate() {
-        return buyRate;
+    public Date getDaDateOperation() {
+        return daDateOperation;
     }
 
-    public void setBuyRate(Double buyRate) {
-        this.buyRate = buyRate;
+    public void setDaDateOperation(Date daDateOperation) {
+        this.daDateOperation = daDateOperation;
     }
 
-    public LocalDateTime getValueDate() {
-        return valueDate;
+    public String getChReference() {
+        return chReference;
     }
 
-    public void setValueDate(LocalDateTime valueDate) {
-        this.valueDate = valueDate;
+    public void setChReference(String chReference) {
+        this.chReference = chReference;
     }
 
-    public String getDescription() {
-        return description;
+    public String getChLibInterne() {
+        return chLibInterne;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setChLibInterne(String chLibInterne) {
+        this.chLibInterne = chLibInterne;
     }
 
-    public String getReferenceCurrency() {
-        return referenceCurrency;
+    public String getChDescription() {
+        return chDescription;
     }
 
-    public void setReferenceCurrency(String referenceCurrency) {
-        this.referenceCurrency = referenceCurrency;
+    public void setChDescription(String chDescription) {
+        this.chDescription = chDescription;
     }
 
-    public String getCurrency() {
-        return currency;
-    }
-
-    public void setCurrency(String currency) {
-        this.currency = currency;
-    }
-
-    public OffsetDateTime getLastModifiedDate() {
-        return lastModifiedDate;
-    }
-
-    public void setLastModifiedDate(OffsetDateTime lastModifiedDate) {
-        this.lastModifiedDate = lastModifiedDate;
-    }
-
-    public String getLastModifiedBy() {
-        return lastModifiedBy;
-    }
-
-    public void setLastModifiedBy(String lastModifiedBy) {
-        this.lastModifiedBy = lastModifiedBy;
-    }
-
-    public OffsetDateTime getCreatedDate() {
-        return createdDate;
-    }
-
-    public void setCreatedDate(OffsetDateTime createdDate) {
-        this.createdDate = createdDate;
-    }
-
-    public String getCreatedBy() {
-        return createdBy;
-    }
-
-    public void setCreatedBy(String createdBy) {
-        this.createdBy = createdBy;
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
-    }
 }

@@ -1,12 +1,13 @@
 package com.company.sgtcbceao.jobs;
 
 import com.company.sgtcbceao.entity.*;
+import io.jmix.email.EmailInfo;
+import io.jmix.email.EmailInfoBuilder;
+import io.jmix.email.Emailer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
 import java.time.format.DateTimeFormatter;
@@ -18,7 +19,7 @@ public class WebhookAlertService {
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     @Autowired
-    private JavaMailSender mailSender;
+    private Emailer emailer;
 
     // Email(s) de l'administrateur SCGTC, configurable dans application.properties
     @Value("${scgtc.webhook.admin-email}")
@@ -27,17 +28,21 @@ public class WebhookAlertService {
     @Value("${scgtc.webhook.mail-from:noreply@bceao.int}")
     private String fromAddress;
 
-    public void envoyerAlerteEchecDefinitif(ExchangeRate taux, Subscriber abonne, SubscriberJournal journal) {
+    public void envoyerAlerteEchecDefinitif(SaisieTaux taux, Subscriber abonne, SubscriberJournal journal) {
         try {
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setFrom(fromAddress);
-            message.setTo(adminEmail);
-            message.setSubject("[SCGTC] Échec définitif de livraison webhook — " + abonne.getApplicationName());
-
+            String sujet = "[SCGTC] Échec définitif de livraison webhook — " + abonne.getApplicationName();
             String corps = construireCorpsMessage(taux, abonne, journal);
-            message.setText(corps);
 
-            mailSender.send(message);
+            EmailInfo emailInfo = EmailInfoBuilder.create()
+                    .setAddresses(adminEmail)
+                    .setFrom(fromAddress)
+                    .setSubject(sujet)
+                    .setBody(corps)
+                    .setBodyContentType("text/plain; charset=UTF-8")
+                    .build();
+
+            emailer.sendEmail(emailInfo);
+
             log.info("Alerte envoyée à {} pour échec définitif vers {}", adminEmail, abonne.getApplicationName());
 
         } catch (Exception e) {
@@ -47,13 +52,12 @@ public class WebhookAlertService {
         }
     }
 
-    private String construireCorpsMessage(ExchangeRate taux, Subscriber abonne, SubscriberJournal journal) {
+    private String construireCorpsMessage(SaisieTaux taux, Subscriber abonne, SubscriberJournal journal) {
         StringBuilder sb = new StringBuilder();
         sb.append("Échec définitif de distribution d'un taux de change après 3 tentatives.\n\n");
         sb.append("Application concernée : ").append(abonne.getApplicationName()).append("\n");
         sb.append("URL cible : ").append(abonne.getApplicationUrl()).append("\n");
-        sb.append("Devise : ").append(taux.getCurrency()).append("\n");
-        sb.append("Date de valeur : ").append(taux.getValueDate()).append("\n");
+        sb.append("Devise : ").append(taux.getDevise()).append("\n");
         sb.append("Date et heure de l'échec : ")
                 .append(journal.getCreatedDate() != null ? journal.getCreatedDate().format(DATE_FORMAT) : "N/A")
                 .append("\n");

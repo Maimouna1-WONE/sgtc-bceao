@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://saisieTauxDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="saisieTauxDc"
+                  class="com.company.sgtcbceao.entity.SaisieTaux">
+            <fetchPlan extends="_base">
+                <property name="deviseReference" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="saisieTauxDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="saisieTauxDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1" labelsPosition="ASIDE"/>
+                <responsiveStep minWidth="40em" columns="2" labelsPosition="ASIDE"/>
+            </responsiveSteps>
+            <formItem>
+                <entityPicker id="deviseReferenceField" property="deviseReference">
+                    <actions>
+                        <action id="entityLookupAction" type="entity_lookup"/>
+                        <action id="entityClearAction" type="entity_clear"/>
+                    </actions>
+                </entityPicker>
+            </formItem>
+            <formItem>
+                <entityPicker id="deviseField" property="devise">
+                    <actions>
+                        <action id="entityLookupAction" type="entity_lookup"/>
+                        <action id="entityClearAction" type="entity_clear"/>
+                    </actions>
+                </entityPicker>
+            </formItem>
+            <formItem>
+                <select id="typeSaisieField" property="typeSaisie"/>
+            </formItem>
+            <formItem>
+                <textArea id="descriptionField" property="description"/>
+            </formItem>
+            <formItem id="dateValeurItem">
+                <datePicker id="dateValeurField" property="dateValeur"/>
+            </formItem>
+            <formItem id="dateDebutItem">
+                <datePicker id="dateDebutField" property="dateDebut"/>
+            </formItem>
+            <formItem id="dateFinItem">
+                <datePicker id="dateFinField" property="dateFin"/>
+            </formItem>
+        </formLayout>
+
+        <details id="tauxDetails" summaryText="Taux de" opened="true" width="100%" css="border: 1px dashed var(--lumo-contrast-30pct); border-radius: 8px; padding: 2px;">
+            <formLayout id="tauxForm" dataContainer="saisieTauxDc">
+                <responsiveSteps>
+                    <responsiveStep minWidth="0" columns="1" labelsPosition="ASIDE"/>
+                    <responsiveStep minWidth="40em" columns="2" labelsPosition="ASIDE"/>
+                </responsiveSteps>
+                <formItem>
+                    <textField id="tauxAchatField" property="tauxAchat"/>
+                </formItem>
+                <formItem>
+                    <textField id="tauxVenteField" property="tauxVente"/>
+                </formItem>
+                <formItem>
+                    <textField id="tauxTransfertAchatField" property="tauxTransfertAchat"/>
+                </formItem>
+                <formItem>
+                    <textField id="tauxTransfertVenteField" property="tauxTransfertVente"/>
+                </formItem>
+                <formItem>
+                    <textField id="fixingField" property="fixing"/>
+                </formItem>
+                <formItem>
+                    <textField id="inverseField" property="inverse"/>
+                </formItem>
+            </formLayout>
+        </details>
+
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

@@ -1,0 +1,29 @@
+
+vaadin-grid.custom-grid {
+    background-color: var(--menu-text-color);
+    color: #4c2a11;
+}
+
+/* Style pour les en-têtes */
+vaadin-grid.custom-grid::part(header-cell) {
+    background-color: rgba(251, 239, 207, 0.88);
+    color: black;
+}
+
+/* Style pour les cellules */
+vaadin-grid.custom-grid::part(cell) {
+    border-bottom: 1px solid var(--lumo-contrast-10pct);
+}
+
+vaadin-grid.custom-grid vaadin-grid-sorter vaadin-button vaadin-icon {
+    color: black;
+}
+
+vaadin-grid.custom-grid vaadin-grid-sorter::part(indicators) {
+    color: black;
+}
+
+
+
+
+

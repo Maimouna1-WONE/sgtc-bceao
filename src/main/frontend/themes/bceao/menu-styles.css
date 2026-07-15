@@ -1,0 +1,36 @@
+.bceao-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background-color: white;
+}
+
+/* Style pour l'image du logo */
+.bceao-logo {
+    height: 300px;  /* Ajustez la taille selon vos besoins */
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* Effet hover sur le logo */
+.bceao-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Style pour le titre sous le logo */
+.app-title {
+    color: var(--lumo-primary-color);
+    margin-top: 10px;
+    font-size: var(--lumo-font-size-xl);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Media queries pour responsive */
+@media (max-width: 768px) {
+    .bceao-logo {
+        height: 40px;  /* Logo plus petit sur mobile */
+    }
+}

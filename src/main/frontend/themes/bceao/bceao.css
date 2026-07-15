@@ -1,0 +1,191 @@
+/* Define your styles here */
+
+:root{
+    --menu-text-color: #ffffff;
+}
+
+html {
+    --lumo-shade-5pct: rgba(26, 26, 26, 0.05);
+    --lumo-shade-10pct: rgba(26, 26, 26, 0.1);
+    --lumo-shade-20pct: rgba(26, 26, 26, 0.2);
+    --lumo-shade-30pct: rgba(26, 26, 26, 0.3);
+    --lumo-shade-40pct: rgba(26, 26, 26, 0.4);
+    --lumo-shade-50pct: rgba(26, 26, 26, 0.5);
+    --lumo-shade-60pct: rgba(26, 26, 26, 0.6);
+    --lumo-shade-70pct: rgba(26, 26, 26, 0.7);
+    --lumo-shade-80pct: rgba(26, 26, 26, 0.8);
+    --lumo-shade-90pct: rgba(26, 26, 26, 0.9);
+    --lumo-primary-text-color: rgb(246, 183, 56);
+    --lumo-primary-color-50pct: rgba(246, 183, 56, 0.5);
+    --lumo-primary-color-10pct: rgba(141, 141, 137, 0.1);
+    --lumo-error-text-color: rgb(231, 24, 24);
+    --lumo-error-color-50pct: rgba(231, 24, 24, 0.5);
+    --lumo-error-color-10pct: rgba(231, 24, 24, 0.1);
+    --lumo-success-text-color: rgb(62, 229, 170);
+    --lumo-success-color-50pct: rgba(62, 229, 170, 0.5);
+    --lumo-success-color-10pct: rgba(62, 229, 170, 0.1);
+    --lumo-shade: hsl(0, 0%, 10%);
+    --lumo-primary-color: #f6b738;
+    --lumo-error-color: hsl(0, 81%, 50%);
+    --lumo-success-color: hsl(159, 76%, 57%);
+    --lumo-success-contrast-color: hsl(159, 29%, 10%);
+    --lumo-primary-contrast-color: #4c2a11;
+    --lumo-contrast-60pct:#f6b738;
+}
+
+.jmix-main-view-section{
+    background-color: var(--menu-text-color);
+    color: #4c2a11;
+}
+.jmix-main-view-header {
+    color: #000000;
+    background-color: var(--menu-text-color);
+}
+.jmix-main-view-title {
+    color: #000000;
+}
+
+.jmix-main-view-section .link-text{
+
+    color: #000000;
+}
+
+.jmix-main-view-header .jmix-main-view-application-title{
+    background-color: #4c2a11 ;
+    color: var(--menu-text-color);
+}
+.jmix-main-view-application-title-base-link{
+    color: #4c2a11 !important;
+}
+.jmix-main-view-drawer-toggle{
+    background-color: var(--lumo-contrast-60pct);
+    color: #4c2a11 ;
+}
+.vertical-separator {
+    display: inline-block;
+    width: 2px;
+    height: 40px;  /* ajustez selon vos besoins */
+    background-color: var(--lumo-contrast-20pct);  /* couleur de la ligne */
+    margin: 0 15px;  /* espace de chaque côté de la ligne */
+    vertical-align: middle;
+}
+
+.horizontal-separator {
+    display: inline-block;
+    width: 2px;
+    height: 40px;  /* ajustez selon vos besoins */
+    background-color: var(--menu-text-color);  /* couleur de la ligne */
+    margin: 0 15px;  /* espace de chaque côté de la ligne */
+    horiz-align: center;
+}
+
+[jmix-role="jmix-combo-button-icon"] vaadin-menu-bar-button{
+    background-color: var(--lumo-primary-color-10pct) !important;
+    /*color: var(--lumo-primary-contrast-color);*/
+}
+
+.jmix-menu-filter-field{
+    background-color: var(--menu-text-color);
+}
+
+vaadin-details-summary{
+    background-color: #4c2a11;
+    color: var(--menu-text-color);
+}
+
+span[part="toggle"]{
+    color: #000000
+    !important;
+}
+
+vaadin-accordion-heading {
+    background-color: #4c2a11;
+    color: var(--menu-text-color);
+}
+
+vaadin-grid[disabled] {
+    opacity: 1;
+}
+
+vaadin-grid[disabled] vaadin-text-field,
+vaadin-grid[disabled] vaadin-text-area,
+vaadin-grid[disabled] vaadin-integer-field {
+    opacity: 1;
+    color: var(--lumo-body-text-color);
+}
+
+.bell-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.bell-badge {
+  position: absolute;
+  top: -0.1rem;
+  right: -0.1rem;
+  transform: none;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background-color: #e53935;
+  color: white;
+  z-index: 10;
+}
+
+/* Agrandit la zone cliquable du bouton */
+vaadin-button.big-bell-btn {
+  min-width: 2.5rem;   /* ajuste selon ton besoin */
+  min-height: 2.5rem;
+  padding: 0.3rem;
+}
+
+/* Agrandit l’icône à l’intérieur du bouton */
+vaadin-button.big-bell-btn vaadin-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.retard-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--lumo-body-text-color);
+}
+
+.btn-retard {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--lumo-error-color-10pct) !important;
+    border: 1.5px solid var(--lumo-error-color) !important;
+    border-radius: var(--lumo-border-radius-l) !important;
+    padding: 4px 14px !important;
+    cursor: pointer;
+    color: var(--lumo-error-color) !important;
+    font-weight: 500;
+    font-size: 14px;
+    transition: filter 0.15s, transform 0.1s;
+    animation: pulse-glow 2.2s ease-in-out infinite;
+}
+
+.btn-retard:hover {
+    filter: brightness(0.93);
+    transform: scale(1.03);
+    animation: none;
+}
+
+.btn-retard:active {
+    transform: scale(0.97);
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0px rgba(220, 60, 60, 0.25); }
+    50%       { box-shadow: 0 0 0 7px rgba(220, 60, 60, 0.00); }
+}
+

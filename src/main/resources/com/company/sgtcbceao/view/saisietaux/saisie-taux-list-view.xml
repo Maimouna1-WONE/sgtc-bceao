@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://saisieTauxListView.title"
+      focusComponent="saisieTauxesDataGrid">
+    <data>
+        <collection id="saisieTauxesDc"
+                    class="com.company.sgtcbceao.entity.SaisieTaux">
+            <fetchPlan extends="_base">
+                <property name="deviseReference" fetchPlan="_base"/>
+                <property name="state" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="saisieTauxesDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from tauxchange_SaisieTaux e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="saisieTauxesDl">
+            <properties include=".*" exclude="typeSaisie,dateDebut,dateFin"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <startSlot>
+                <button id="createButton" action="saisieTauxesDataGrid.createAction"/>
+                <button id="editButton" action="saisieTauxesDataGrid.editAction"/>
+                <button id="removeButton" action="saisieTauxesDataGrid.removeAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="saisieTauxesDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="saisieTauxesDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="saisieTauxesDc"
+                  columnReorderingAllowed="true"
+                  selectionMode="SINGLE">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="devise"/>
+                <column property="dateValeur"/>
+                <column property="tauxAchat"/>
+                <column property="tauxVente"/>
+                <column property="tauxTransfertAchat"/>
+                <column property="tauxTransfertVente"/>
+                <column property="fixing"/>
+                <column property="state"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

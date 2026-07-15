@@ -1,7 +1,7 @@
 package com.company.sgtcbceao.view.subscriber;
 
 import bceao.comp.jmix.entitylifecycle.view.lifecylestandarddetail.LifeCyleStandardDetailView;
-import com.company.sgtcbceao.entity.ExchangeRate;
+
 import com.company.sgtcbceao.entity.Subscriber;
 import com.company.sgtcbceao.repository.SubscriberRepository;
 import com.company.sgtcbceao.service.SubscriberUpdateService;

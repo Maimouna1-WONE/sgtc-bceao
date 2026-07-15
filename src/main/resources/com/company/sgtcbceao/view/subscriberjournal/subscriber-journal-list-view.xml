@@ -7,7 +7,7 @@
         <collection id="subscriberJournalsDc"
                     class="com.company.sgtcbceao.entity.SubscriberJournal">
             <fetchPlan extends="_base">
-                <property name="exchangeRate"/>
+                <property name="saisieTaux"/>
                 <property name="subscriber"/>
             </fetchPlan>
             <loader id="subscriberJournalsDl" readOnly="true"/>
@@ -30,11 +30,12 @@
             <properties include=".*"/>
         </genericFilter>
         <hbox id="buttonsPanel" wrap="true" width="100%">
-<!--            <startSlot>-->
-<!--                <button id="createButton" action="subscriberJournalsDataGrid.createAction"/>-->
-<!--                <button id="editButton" action="subscriberJournalsDataGrid.editAction"/>-->
-<!--                <button id="removeButton" action="subscriberJournalsDataGrid.removeAction"/>-->
-<!--            </startSlot>-->
+            <startSlot>
+                <button id="resendWebhookButton"
+                        text="msg://resendWebhook"
+                        icon="REFRESH"
+                        enabled="false"/>
+            </startSlot>
             <endSlot>
                 <simplePagination id="pagination" dataLoader="subscriberJournalsDl"/>
             </endSlot>
@@ -43,18 +44,21 @@
                   width="100%"
                   minHeight="20em"
                   dataContainer="subscriberJournalsDc"
-                  columnReorderingAllowed="true">
+                  columnReorderingAllowed="true"
+                  selectionMode="NONE">
             <actions>
                 <action id="createAction" type="list_create"/>
                 <action id="editAction" type="list_edit"/>
                 <action id="removeAction" type="list_remove"/>
             </actions>
             <columns resizable="true">
-                <column property="exchangeRate"/>
+                <column key="selectColumn" header="" width="4em" sortable="false" resizable="false"/>
+                <column property="saisieTaux"/>
                 <column property="subscriber"/>
                 <column property="timeSent"/>
                 <column property="webhookStatus"/>
                 <column property="attempts"/>
+                <column key="reloadColumn" header="Actions" width="6em" sortable="false"/>
             </columns>
         </dataGrid>
         <hbox id="lookupActions" visible="false">

@@ -13,10 +13,7 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 
 @JmixEntity
-@Table(name = "SUBSCRIBER_JOURNAL", indexes = {
-        @Index(name = "IDX_SUBSCRIBER_JOURNAL_SUBSCRIBER", columnList = "SUBSCRIBER_ID"),
-        @Index(name = "IDX_SUBSCRIBER_JOURNAL_EXCHANGE_RATE", columnList = "EXCHANGE_RATE_ID")
-})
+@Table(name = "SUBSCRIBER_JOURNAL")
 @Entity
 public class SubscriberJournal {
     @JmixGeneratedValue
@@ -30,9 +27,9 @@ public class SubscriberJournal {
     @Column(name = "HTTP_CODE")
     private Long httpCode;
 
-    @JoinColumn(name = "EXCHANGE_RATE_ID")
+    @JoinColumn(name = "TAUX_ID")
     @ManyToOne(fetch = FetchType.LAZY)
-    private ExchangeRate exchangeRate;
+    private SaisieTaux saisieTaux;
 
     @JoinColumn(name = "SUBSCRIBER_ID")
     @ManyToOne(fetch = FetchType.LAZY)
@@ -60,12 +57,12 @@ public class SubscriberJournal {
     @Column(name = "LAST_MODIFIED_DATE")
     private OffsetDateTime lastModifiedDate;
 
-    public ExchangeRate getExchangeRate() {
-        return exchangeRate;
+    public SaisieTaux getSaisieTaux() {
+        return saisieTaux;
     }
 
-    public void setExchangeRate(ExchangeRate exchangeRate) {
-        this.exchangeRate = exchangeRate;
+    public void setSaisieTaux(SaisieTaux saisieTaux) {
+        this.saisieTaux = saisieTaux;
     }
 
     public String getWebhookStatus() {

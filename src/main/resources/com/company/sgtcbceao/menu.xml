@@ -3,7 +3,9 @@
 
     <menu id="application" title="msg://com.company.sgtcbceao/menu.application.title" opened="true">
         <item view="User.list" title="msg://com.company.sgtcbceao.view.user/UserListView.title"/>
-        <item view="ExchangeRate.list" title="msg://com.company.sgtcbceao.view.exchangerate/exchangeRateListView.title"/>
+        <item view="tauxchange_Devise.list" title="msg://com.company.sgtcbceao.view.devise/deviseListView.title"/>
+        <item view="tauxchange_SaisieTaux.list"
+              title="msg://com.company.sgtcbceao.view.saisietaux/saisieTauxListView.title"/>
         <item view="Subscriber.list" title="msg://com.company.sgtcbceao.view.subscriber/subscriberListView.title"/>
         <item view="SubscriberJournal.list"
               title="msg://com.company.sgtcbceao.view.subscriberjournal/subscriberJournalListView.title"/>

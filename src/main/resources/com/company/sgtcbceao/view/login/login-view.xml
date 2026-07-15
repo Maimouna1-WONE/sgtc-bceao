@@ -3,18 +3,27 @@
       focusComponent="login"
       title="msg://LoginView.title">
     <layout justifyContent="CENTER" alignItems="CENTER" classNames="jmix-login-main-layout">
-        <loginForm id="login"
-                   forgotPasswordButtonVisible="false">
-            <form title="msg://loginForm.headerTitle"
-                  username="msg://loginForm.username"
-                  password="msg://loginForm.password"
-                  rememberMe="msg://loginForm.rememberMe"
-                  submit="msg://loginForm.submit"
-                  forgotPassword="msg://loginForm.forgotPassword"/>
-            <errorMessage title="msg://loginForm.errorTitle"
-                          message="msg://loginForm.badCredentials"
-                          username="msg://loginForm.errorUsername"
-                          password="msg://loginForm.errorPassword"/>
-        </loginForm>
+        <vbox classNames="sgtc-card" width="690px" minWidth="690px" maxWidth="690px">
+            <hbox classNames="sgtc-titlebar" width="100%">
+                <label text="Bceao SGTC" classNames="sgtc-title"/>
+            </hbox>
+            <vbox classNames="sgtc-body" width="100%" alignItems="CENTER">
+                <loginForm id="login"
+                           classNames="sgtc-login-form"
+                           forgotPasswordButtonVisible="false">
+                    <form title="Connexion"
+                          username="Matricule"
+                          password="Mot de passe"
+                          rememberMe="msg://loginForm.rememberMe"
+                          submit="Connexion"
+                          forgotPassword="Annuler"/>
+                    <errorMessage title="msg://loginForm.errorTitle"
+                                  message="msg://loginForm.badCredentials"
+                                  username="msg://loginForm.errorUsername"
+                                  password="msg://loginForm.errorPassword"/>
+                </loginForm>
+            </vbox>
+            <label text="© 2026. BCEAO version 1" classNames="sgtc-footer" width="100%"/>
+        </vbox>
     </layout>
 </view>

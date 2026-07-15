@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS"
+        logicalFilePath="com/company/sgtcbceao/liquibase/changelog/2026/07/14-080621-acf7bbc2.xml">
+    <changeSet id="1" author="SGTC-Bceao">
+        <createTable tableName="SUBSCRIBER_JOURNAL">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_SUBSCRIBER_JOURNAL"/>
+            </column>
+            <column name="WEBHOOK_STATUS" type="VARCHAR(255)"/>
+            <column name="HTTP_CODE" type="BIGINT"/>
+            <column name="TAUX_ID" type="UUID"/>
+            <column name="SUBSCRIBER_ID" type="UUID"/>
+            <column name="HEURE_ENVOI" type="${offsetDateTime.type}"/>
+            <column name="CREATED_BY" type="VARCHAR(255)"/>
+            <column name="CREATED_DATE" type="${offsetDateTime.type}"/>
+            <column name="NB_TENTATIVES" type="DECIMAL(19)"/>
+            <column name="LAST_MODIFIED_BY" type="VARCHAR(255)"/>
+            <column name="LAST_MODIFIED_DATE" type="${offsetDateTime.type}"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="SGTC-Bceao">
+        <addForeignKeyConstraint baseColumnNames="SUBSCRIBER_ID" baseTableName="SUBSCRIBER_JOURNAL"
+                                 constraintName="FK_SUBSCRIBER_JOURNAL_ON_SUBSCRIBER" referencedColumnNames="ID"
+                                 referencedTableName="SUBSCRIBER"/>
+    </changeSet>
+    <changeSet id="3" author="SGTC-Bceao">
+        <addForeignKeyConstraint baseColumnNames="TAUX_ID" baseTableName="SUBSCRIBER_JOURNAL"
+                                 constraintName="FK_SUBSCRIBER_JOURNAL_ON_TAUX" referencedColumnNames="ID"
+                                 referencedTableName="TAUXCHANGE_SAISIE_TAUX"/>
+    </changeSet>
+    <changeSet id="4" author="SGTC-Bceao">
+        <addForeignKeyConstraint baseColumnNames="CH_CODE_ETAT" baseTableName="TAUXCHANGE_SAISIE_TAUX"
+                                 constraintName="FK_TAUXCHANGE_SAISIE_TAUX_ON_CH_CODE_ETAT" referencedColumnNames="CODE"
+                                 referencedTableName="ELC_STATE"/>
+    </changeSet>
+    <changeSet id="5" author="SGTC-Bceao">
+        <addForeignKeyConstraint baseColumnNames="CH_CODE_WORKFLOW" baseTableName="TAUXCHANGE_SAISIE_TAUX"
+                                 constraintName="FK_TAUXCHANGE_SAISIE_TAUX_ON_CH_CODE_WORKFLOW"
+                                 referencedColumnNames="ENTITY_LIFE_CYCLE_CODE"
+                                 referencedTableName="ELC_ENTITY_LIFE_CYCLE"/>
+    </changeSet>
+    <changeSet id="6" author="SGTC-Bceao">
+        <addForeignKeyConstraint baseColumnNames="DEVISE_ID" baseTableName="TAUXCHANGE_SAISIE_TAUX"
+                                 constraintName="FK_TAUXCHANGE_SAISIE_TAUX_ON_DEVISE" referencedColumnNames="ID"
+                                 referencedTableName="TAUXCHANGE_DEVISE"/>
+    </changeSet>
+    <changeSet id="7" author="SGTC-Bceao">
+        <addForeignKeyConstraint baseColumnNames="DEVISE_REFERENCE_ID" baseTableName="TAUXCHANGE_SAISIE_TAUX"
+                                 constraintName="FK_TAUXCHANGE_SAISIE_TAUX_ON_DEVISE_REFERENCE"
+                                 referencedColumnNames="ID" referencedTableName="TAUXCHANGE_DEVISE"/>
+    </changeSet>
+</databaseChangeLog>

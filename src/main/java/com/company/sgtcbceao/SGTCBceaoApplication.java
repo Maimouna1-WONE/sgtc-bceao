@@ -20,7 +20,7 @@ import org.springframework.core.env.Environment;
 import javax.sql.DataSource;
 
 @Push
-@Theme(value = "SGTC-Bceao")
+@Theme(value = "bceao")
 @PWA(name = "SGTC Bceao", shortName = "SGTC Bceao", offline = false)
 @SpringBootApplication
 public class SGTCBceaoApplication implements AppShellConfigurator {
